@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRB Road Network Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="main-header">
+        <div class="header-top">
+            <img src="assets/krb_logo.png" alt="KRB Logo" id="krb-logo">
+            <div class="header-title">
+                <h1>Kenya Roads Board</h1>
+                <h2>Road Network Condition & Performance Dashboard</h2>
+                <p>Visualizes the road network with layers for different information. 
+                   Displays classifications, shows condition and surface type of roads, 
+                   and highlights ongoing projects.</p>
+            </div>
+        </div>
+        <div class="header-filters">
+            <select id="filter-road-category"><option value="">Road Category</option></select>
+            <select id="filter-road-agency"><option value="">Road Agency</option></select>
+            <select id="filter-county"><option value="">County</option></select>
+            <select id="filter-constituency"><option value="">Constituency</option></select>
+            <select id="filter-road-number"><option value="">Road Number</option></select>
+            <button id="applyFiltersBtn">Apply</button>
+            <button id="clearFiltersBtn">Clear</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="content-wrapper">
+        <!-- LEFT WIDGETS -->
+        <div class="widget-column" id="left-widgets">
+            <div class="widget" id="surface-type-widget">
+                <div class="widget-header">
+                    <h3>Surface Type Summary</h3>
+                    <button class="download-btn" id="downloadSurfaceBtn" title="Download chart">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+                <canvas id="surfaceChart"></canvas>
+                <div class="chart-table" id="surfaceTable" aria-hidden="false"></div>
+            </div>
+            <div class="widget" id="condition-widget">
+                <div class="widget-header">
+                    <h3>Condition Summary</h3>
+                    <button class="download-btn" id="downloadConditionBtn" title="Download chart">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+                <canvas id="conditionChart"></canvas>
+                <div class="chart-table" id="conditionTable" aria-hidden="false"></div>
+            </div>
+        </div>
+
+        <!-- CENTER MAP -->
+        <div id="map"></div>
+
+        <!-- RIGHT WIDGETS -->
+        <div class="widget-column" id="right-widgets">
+            <div class="widget" id="length-widget">
+                <div class="widget-header">
+                    <h3>Total Length (Kms)</h3>
+                    <button class="download-btn" id="downloadLengthClassBtn" title="Download chart">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+                <p id="lengthValue">0 km</p>
+                <!-- Bar chart showing total length by road class (updates with filters) -->
+                <canvas id="lengthClassChart"></canvas>
+                <div class="chart-table" id="lengthClassTable" aria-hidden="false"></div>
+            </div>
+            <div class="widget" id="traffic-widget">
+                <h3>Traffic (AADT)</h3>
+                <canvas id="trafficChart"></canvas>
+                <div class="chart-table" id="trafficTable" aria-hidden="false"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="main-footer">
+        <p>Kenya Roads Board (KRB) © 2025 | Road Network Dashboard </p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
